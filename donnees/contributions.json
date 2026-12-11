@@ -1,8 +1,8 @@
 {
- "genere": "2026-12-10T21:02:06Z",
+ "genere": "2026-12-11T22:08:44Z",
  "total": 1272,
  "jours_actifs": 101,
- "serie_actuelle": 1,
+ "serie_actuelle": 0,
  "serie_longue": 6,
  "meilleur_jour": {
   "date": "2026-11-15",
@@ -1905,6 +1905,11 @@
   },
   {
    "date": "2026-12-10",
+   "n": 0,
+   "niveau": 0
+  },
+  {
+   "date": "2026-12-11",
    "n": 0,
    "niveau": 0
   }
