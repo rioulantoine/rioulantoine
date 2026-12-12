@@ -278,29 +278,6 @@ def titre_section(t, titre, sous):
     return svg(L, h, titre.title(), "".join(corps))
 
 
-def projet(t, p):
-    w, h, m = L / 3, 224, 5
-    pub = bool(p["depot"])
-    x = m + 22
-    corps = [cadre(w, h, t, m),
-             texte(MONO, f'{p["annee"]} - {"CODE SUR GITHUB" if pub else "PAGE DU PROJET"}', 9.5, x + 2, 38, t["sourd"], interlettre=0.08),
-             fleche(w - m - 34, 28, t["sourd"], 11)]
-    taille = 19 if TITRE.largeur(p["titre"].upper(), 19) < w - 60 else 15
-    corps.append(texte(TITRE, p["titre"].upper(), taille, x, 76, t["texte"], interlettre=-0.01))
-    for i, ligne in enumerate(couper(CORPS, p["resume"], 13, w - 2 * m - 46)[:3]):
-        corps.append(texte(CORPS, ligne, 13, x + 1, 102 + i * 19, t["doux"]))
-    # Les technologies en pastilles mono, comme les légendes du site.
-    cx, cy = x, 168
-    for nom in p["stack"]:
-        lw = MONO.largeur(nom, 9.5) + 14
-        if cx + lw > w - m - 20:
-            cx, cy = x, cy + 26
-        corps.append(f'<rect x="{cx:.1f}" y="{cy}" width="{lw:.1f}" height="20" rx="10" fill="none" stroke="{t["bord"]}"/>')
-        corps.append(texte(MONO, nom, 9.5, cx + 7, cy + 13.5, t["doux"]))
-        cx += lw + 5
-    return svg(w, h, f'{p["titre"]} : {p["resume"]}', "".join(corps))
-
-
 def competences(t):
     lignes, y = [], 46
     x0, xi = 40, 200
@@ -358,12 +335,7 @@ def readme():
         image("contributions", "Contributions des 12 derniers mois, en trame de points") + "<br>",
         "".join(image(f"tuile-{i + 1}", f'{tu["etiquette"]} : {remplir(tu["valeur"])}', tiers, tu["lien"])
                 for i, tu in enumerate(PROFIL["tuiles"])) + "<br>",
-        image("titre-projets", "Projets", lien=f"{site}/#projets") + "<br>",
     ]
-    projets = PROFIL["projets"]
-    for r in range(0, len(projets), 3):
-        lignes.append("".join(image(f"projet-{i + 1}", f'{p["titre"]} : {p["resume"]}', tiers, p["depot"] or p["page"])
-                              for i, p in enumerate(projets[r:r + 3], start=r)) + "<br>")
     lignes += [
         image("titre-competences", "Compétences", lien=f"{site}/#competences") + "<br>",
         image("competences", "Compétences : " + ", ".join(i for b in PROFIL["competences"] for i in b["items"])),
@@ -385,9 +357,6 @@ def main():
         ecrire(f"contributions-{cle}.svg", grille(t))
         for i, tu in enumerate(PROFIL["tuiles"]):
             ecrire(f"tuile-{i + 1}-{cle}.svg", tuile(t, tu))
-        ecrire(f"titre-projets-{cle}.svg", titre_section(t, "PROJETS", "LES AUTRES SUR ANTLABS.FR"))
-        for i, p in enumerate(PROFIL["projets"]):
-            ecrire(f"projet-{i + 1}-{cle}.svg", projet(t, p))
         ecrire(f"titre-competences-{cle}.svg", titre_section(t, "COMPÉTENCES", "EN COURS, EN ENTREPRISE, EN PROJET"))
         ecrire(f"competences-{cle}.svg", competences(t))
     readme()

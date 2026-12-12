@@ -38,47 +38,6 @@
       "lien": "https://antlabs.fr/#parcours"
     }
   ],
-  "projets": [
-    {
-      "titre": "AntCloud",
-      "annee": "2026",
-      "resume": "Un drive auto-hébergé, pour garder ses fichiers chez soi.",
-      "stack": [
-        "Vue 3",
-        "Python",
-        "PostgreSQL",
-        "Docker"
-      ],
-      "depot": "",
-      "page": "https://antlabs.fr/projets/antcloud/"
-    },
-    {
-      "titre": "Homelab",
-      "annee": "2026",
-      "resume": "Mon serveur à la maison, entièrement décrit en Ansible.",
-      "stack": [
-        "Ansible",
-        "Proxmox",
-        "Docker",
-        "Nginx"
-      ],
-      "depot": "",
-      "page": "https://antlabs.fr/projets/homelab/"
-    },
-    {
-      "titre": "Acrofy",
-      "annee": "2026",
-      "resume": "Créer des formulaires PDF à remplir, à la souris.",
-      "stack": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind"
-      ],
-      "depot": "",
-      "page": "https://antlabs.fr/projets/acrofy/"
-    }
-  ],
   "competences": [
     {
       "titre": "LANGAGES",
