@@ -1,8 +1,8 @@
 {
- "genere": "2026-12-30T12:58:19Z",
- "total": 1302,
- "jours_actifs": 110,
- "serie_actuelle": 1,
+ "genere": "2026-12-31T13:17:17Z",
+ "total": 1316,
+ "jours_actifs": 111,
+ "serie_actuelle": 2,
  "serie_longue": 8,
  "meilleur_jour": {
   "date": "2026-11-15",
@@ -59,7 +59,7 @@
   },
   {
    "mois": "2026-12",
-   "n": 111
+   "n": 125
   }
  ],
  "jours": [
@@ -1900,7 +1900,12 @@
   },
   {
    "date": "2026-12-30",
-   "n": 3,
+   "n": 8,
+   "niveau": 1
+  },
+  {
+   "date": "2026-12-31",
+   "n": 9,
    "niveau": 1
   }
  ]
